@@ -1,0 +1,22 @@
+import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
+
+export default createConfigForNuxt(
+  {
+    dirs: {
+      src: [
+        './lib',
+        './app',
+      ],
+    },
+    features: {
+      tooling: true,
+      stylistic: true,
+    },
+  },
+).append({
+  rules: {
+    'vue/multi-word-component-names': 'off',
+    'no-unused-vars': 'warn',
+    'unused-imports/no-unused-imports': 'error',
+  },
+})
