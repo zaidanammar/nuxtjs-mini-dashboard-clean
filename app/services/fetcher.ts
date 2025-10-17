@@ -1,6 +1,5 @@
 import { ref, shallowRef, watchEffect } from 'vue'
-import { apiClient } from '~/services/api-client'
-import { useAsyncData, useNuxtApp } from '#app'
+import { useAsyncData, useFetch, useRuntimeConfig } from '#app'
 
 export interface UseAppFetcherParams<T> {
   path: string
@@ -17,12 +16,13 @@ export function useAppFetcher<T>({
   params,
   isReady = true,
 }: UseAppFetcherParams<T>) {
-  const nuxtApp = useNuxtApp()
+  const config = useRuntimeConfig()
+  const baseURL = config.public.apiBaseUrl
   const data = shallowRef<T | null>(null)
   const isLoading = ref(false)
   const error = ref<Error | null>(null)
 
-  const cacheKey = path + JSON.stringify(params || {})
+  const fullUrl = `${baseURL}${path}`
 
   const {
     data: asyncData,
@@ -30,21 +30,21 @@ export function useAppFetcher<T>({
     error: asyncError,
     refresh,
   } = useAsyncData<T>(
-    cacheKey,
+    fullUrl,
     async () => {
-      const response = await apiClient.request<T>({
-        url: path,
-        method,
-        data: body,
-        params,
+      const { data, error } = await useFetch<T>(fullUrl, {
+        method: method as any,
+        body,
+        query: params,
+        server: true,
       })
-      return response.data
+      if (error.value) throw error.value
+      return data.value as T
     },
     {
-      server: nuxtApp.payload.serverRendered,
-      immediate: true,
+      immediate: isReady,
       lazy: false,
-      transform: (res) => res,
+      server: true,
     }
   )
 
@@ -63,10 +63,5 @@ export function useAppFetcher<T>({
     }
   }
 
-  return {
-    data,
-    isLoading,
-    error,
-    refetch,
-  }
+  return { data, isLoading, error, refetch }
 }
