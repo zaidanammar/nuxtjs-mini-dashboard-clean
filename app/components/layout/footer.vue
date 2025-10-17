@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-neutral-900 text-gray-100 mt-16">
+  <footer class="bg-neutral-800 text-gray-100 mt-16">
     <div
       class="max-w-7xl mx-auto px-8 py-6 flex flex-col md:flex-row justify-between items-center text-sm"
     >
