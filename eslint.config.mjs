@@ -4,8 +4,8 @@ export default createConfigForNuxt(
   {
     dirs: {
       src: [
-        './lib',
         './app',
+        './plugins'
       ],
     },
     features: {

@@ -9,6 +9,6 @@
 </template>
 
 <script setup lang="ts">
-import Navbar from '~/components/layout/Navbar.vue'
-import Footer from '~/components/layout/Footer.vue'
+import Navbar from '~/components/layout/navbar.vue'
+import Footer from '~/components/layout/footer.vue'
 </script>

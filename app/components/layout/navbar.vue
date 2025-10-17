@@ -4,53 +4,43 @@
     :class="{ 'shadow-sm': scrolled }"
   >
     <nav class="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
+      <!-- Left: Logo + Menu -->
       <div class="flex items-center gap-10">
         <NuxtLink to="/" class="text-orange-500 font-semibold text-lg whitespace-nowrap">
           Orange Store
         </NuxtLink>
 
+        <!-- Desktop Menu -->
         <ul class="hidden md:flex items-center gap-6 text-sm text-gray-700">
-          <li>
-            <NuxtLink to="/category/men" class="hover:text-orange-500 transition">Men</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/category/women" class="hover:text-orange-500 transition">Women</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/category/jewelery" class="hover:text-orange-500 transition"
-              >Jewelry</NuxtLink
+          <li
+            v-for="item in menuItems"
+            :key="item.label"
+            @click="onCategorySelect(item)"
+          >
+            <NuxtLink
+              :to="item.path"
+              class="hover:text-orange-500 transition"
+              :class="{ 'text-orange-500 font-medium': filter.category === item.category }"
             >
-          </li>
-          <li>
-            <NuxtLink to="/category/electronics" class="hover:text-orange-500 transition"
-              >Electronic</NuxtLink
-            >
+              {{ item.label }}
+            </NuxtLink>
           </li>
         </ul>
       </div>
 
       <!-- Right: Search -->
       <div class="relative hidden sm:block">
-        <UIcon
-          name="i-heroicons-magnifying-glass-20-solid"
-          class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-          size="16"
-        />
-        <input
-          v-model="query"
-          @keyup.enter="search"
-          type="search"
-          placeholder="Cari di Orange Store"
-          class="w-52 lg:w-64 border border-gray-200 rounded-lg pl-9 pr-4 py-2.5 text-sm bg-white/90 focus:ring-2 focus:ring-orange-200 focus:outline-none"
-        />
+          <UInput v-model="filter.search"  type="search" icon="i-lucide-search" placeholder="Cari di Orange Store" size="lg"/>
       </div>
 
+      <!-- Mobile Menu Button -->
       <button class="md:hidden ml-4 text-gray-600" @click="toggleMobile" aria-label="Toggle menu">
         <UIcon v-if="!mobileOpen" name="i-heroicons-bars-3" size="22" class="text-gray-600" />
         <UIcon v-else name="i-heroicons-x-mark" size="22" class="text-gray-600" />
       </button>
     </nav>
 
+    <!-- Mobile Navigation -->
     <transition name="slide-fade">
       <div
         v-if="mobileOpen"
@@ -60,7 +50,7 @@
           v-for="item in menuItems"
           :key="item.label"
           :to="item.path"
-          @click="closeMobile"
+          @click="() => onCategorySelect(item, true)"
           class="hover:text-orange-500"
         >
           {{ item.label }}
@@ -72,28 +62,27 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useFilterStore } from '~/stores/filters'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const query = ref('')
 const mobileOpen = ref(false)
 const scrolled = ref(false)
+const filter = useFilterStore()
 
 const menuItems = [
-  { label: 'Men', path: '/category/men' },
-  { label: 'Women', path: '/category/women' },
-  { label: 'Jewelry', path: '/category/jewelery' },
-  { label: 'Electronic', path: '/category/electronics' },
+  { label: 'Men', path: '/category/men', category: "men's clothing" },
+  { label: 'Women', path: '/category/women', category: "women's clothing" },
+  { label: 'Jewelry', path: '/category/jewelery', category: 'jewelery' },
+  { label: 'Electronic', path: '/category/electronics', category: 'electronics' },
 ]
 
 const toggleMobile = () => (mobileOpen.value = !mobileOpen.value)
-const closeMobile = () => (mobileOpen.value = false)
 
-const search = () => {
-  const q = query.value.trim()
-  if (!q) return
-  router.push(`/search?q=${encodeURIComponent(q)}`)
-  query.value = ''
+const onCategorySelect = (item: { path: string; category: string }, closeMenu = false) => {
+  filter.setCategory(item.category)
+  router.push(item.path)
+  if (closeMenu) mobileOpen.value = false
 }
 
 const onScroll = () => (scrolled.value = window.scrollY > 10)

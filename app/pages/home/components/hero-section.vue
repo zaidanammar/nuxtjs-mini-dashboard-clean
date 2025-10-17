@@ -58,6 +58,3 @@
   </section>
 </template>
 
-<script setup lang="ts">
-import { motion } from '@vueuse/motion'
-</script>
