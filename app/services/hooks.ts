@@ -52,7 +52,7 @@ export function useAppFetcher<T>({
       })
       return response.data
     },
-    { immediate: isReady, server: true, lazy: true }
+    { immediate: isReady, server: true, lazy: false }
   )
 
   watchEffect(() => {
