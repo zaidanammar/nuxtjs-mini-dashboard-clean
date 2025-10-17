@@ -4,7 +4,7 @@ import { useHead } from '#imports'
 import { useFilterStore } from '~/stores/filters'
 import { useGetProductList } from '~/services/product-services/get-list'
 import HeroSection from './components/hero-section.vue'
-import ProductList from './components/product-list/index.vue'
+import ProductList from '~/components/shared/product-list/index.vue'
 
 const store = useFilterStore()
 const { data: products, isLoading } = useGetProductList()
@@ -43,7 +43,7 @@ useHead({
   <div>
     <HeroSection />
 
-    <section class="max-w-7xl mx-auto px-6 mt-12 mb-16 space-y-10">
+    <section id="product-list" class="max-w-7xl mx-auto px-6 mt-12 mb-16 space-y-10">
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 pb-4">
         <h2 class="text-xl font-semibold text-gray-800">
           {{ store.category === 'All' ? 'All Products' : store.category }}

@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import ProductCard from '~/pages/home/components/product-list/components/product-card.vue';
+import ProductCard from '~/components/shared/product-list/components/product-card.vue';
 import type { Product } from '~/services/product-services/get-list/types';
 
 defineProps<{

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { Button } from '#components'
-import ProductGrid from '~/pages/home/components/product-list/components/product-grid.vue';
+import type { Product } from '~/services/product-services/get-list/types';
+import ProductGrid from '~/components/shared/product-list/components/product-grid.vue';
 
 /**
  * Props
@@ -10,7 +11,7 @@ import ProductGrid from '~/pages/home/components/product-list/components/product
  * - pageSize: how many products to show per load
  */
 const props = defineProps<{
-  products: any[]
+  products: Product[]
   isLoading: boolean
   pageSize?: number
 }>()

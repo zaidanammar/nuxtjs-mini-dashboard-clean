@@ -8,8 +8,8 @@ export const CATEGORY_MAP: Record<CategorySlug, string> = {
 }
 
 export const DISPLAY_MAP: Record<string, string> = {
-  "men's clothing": "Men's Clothing",
-  "women's clothing": "Women's Clothing",
+  "men's clothing": 'Men',
+  "women's clothing": 'Women',
   electronics: 'Electronics',
   jewelery: 'Jewelry',
 }

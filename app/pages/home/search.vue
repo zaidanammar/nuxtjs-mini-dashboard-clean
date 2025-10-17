@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '#imports'
 import { useGetProductList } from '~/services/product-services/get-list'
-import ProductList from '~/pages/home/components/product-list/index.vue'
+import ProductList from '~/components/shared/product-list/index.vue'
 
 const route = useRoute()
 const query = computed(() => route.query.q?.toString().trim() || '')

@@ -46,7 +46,7 @@
           transition="{ delay: 0.6, duration: 0.8 }"
         >
           <NuxtLink
-            to="/category/men"
+            to="#product-list"
             class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 transition text-white text-sm font-medium rounded-full px-6 py-2.5 mt-6 shadow-md"
           >
             Shop Now
