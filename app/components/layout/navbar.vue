@@ -30,7 +30,16 @@
 
       <!-- Right: Search -->
       <div class="relative hidden sm:block">
-          <UInput v-model="filter.search"  type="search" icon="i-lucide-search" placeholder="Cari di Orange Store" size="lg"/>
+          <UInput
+            v-model="query"
+            @input="onSearch"
+            @keyup.enter="onSearch.flush()" 
+            type="search"
+            icon="i-lucide-search"
+            placeholder="Cari di Orange Store"
+            size="lg"
+            class="w-64"
+            />
       </div>
 
       <!-- Mobile Menu Button -->
@@ -64,11 +73,27 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useFilterStore } from '~/stores/filters'
 import { useRouter } from 'vue-router'
+import { debounce } from 'lodash-es'
 
 const router = useRouter()
 const mobileOpen = ref(false)
 const scrolled = ref(false)
 const filter = useFilterStore()
+
+const query = ref('')
+
+const onSearch = debounce(() => {
+  const q = query.value.trim()
+
+  if (!q) {
+    if (router.currentRoute.value.query.q) {
+      router.push({ path: '/home' }) 
+    }
+    return
+  }
+
+  router.push(`/home/search?q=${encodeURIComponent(q)}`)
+}, 400)
 
 const menuItems = [
   { label: 'Men', path: '/category/men', category: "men's clothing" },

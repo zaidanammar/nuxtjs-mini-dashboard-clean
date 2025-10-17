@@ -1,5 +1,6 @@
-import { ref, watchEffect } from 'vue'
+import { ref, shallowRef, watchEffect } from 'vue'
 import { apiClient } from '~/services/api-client'
+import { useAsyncData } from '#app'
 
 export interface UseAppFetcherParams<T> {
   path: string
@@ -16,9 +17,11 @@ export function useAppFetcher<T>({
   params,
   isReady = true,
 }: UseAppFetcherParams<T>) {
-  const data = ref<T | null>(null)
+  const data = shallowRef<T | null>(null)
   const isLoading = ref(false)
   const error = ref<Error | null>(null)
+
+  const cacheKey = path
 
   const fetchData = async () => {
     try {
@@ -38,16 +41,35 @@ export function useAppFetcher<T>({
     }
   }
 
+  const { data: asyncData, pending } = useAsyncData<T>(
+    cacheKey,
+    async () => {
+      const response = await apiClient.request<T>({
+        url: path,
+        method,
+        data: body,
+        params,
+      })
+      return response.data
+    },
+    { immediate: isReady, server: true, lazy: true }
+  )
+
   watchEffect(() => {
-    if (isReady) {
-      fetchData()
+    if (asyncData.value) {
+      data.value = asyncData.value
     }
+    isLoading.value = pending.value
   })
+
+  const refetch = async () => {
+    await fetchData()
+  }
 
   return {
     data,
     isLoading,
     error,
-    refetch: fetchData,
+    refetch,
   }
 }
