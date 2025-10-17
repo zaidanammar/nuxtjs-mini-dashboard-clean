@@ -95,13 +95,6 @@ const onSearch = debounce(() => {
   router.push(`/home/search?q=${encodeURIComponent(q)}`)
 }, 400)
 
-const menuItems = [
-  { label: 'Men', path: '/category/men', category: "men's clothing" },
-  { label: 'Women', path: '/category/women', category: "women's clothing" },
-  { label: 'Jewelry', path: '/category/jewelery', category: 'jewelery' },
-  { label: 'Electronic', path: '/category/electronics', category: 'electronics' },
-]
-
 const toggleMobile = () => (mobileOpen.value = !mobileOpen.value)
 
 const onCategorySelect = (item: { path: string; category: string }, closeMenu = false) => {
