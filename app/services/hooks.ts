@@ -1,6 +1,6 @@
 import { ref, shallowRef, watchEffect } from 'vue'
 import { apiClient } from '~/services/api-client'
-import { useAsyncData } from '#app'
+import { useAsyncData, useNuxtApp } from '#app'
 
 export interface UseAppFetcherParams<T> {
   path: string
@@ -17,31 +17,19 @@ export function useAppFetcher<T>({
   params,
   isReady = true,
 }: UseAppFetcherParams<T>) {
+  const nuxtApp = useNuxtApp()
   const data = shallowRef<T | null>(null)
   const isLoading = ref(false)
   const error = ref<Error | null>(null)
 
-  const cacheKey = path
+  const cacheKey = path + JSON.stringify(params || {})
 
-  const fetchData = async () => {
-    try {
-      isLoading.value = true
-      const response = await apiClient.request<T>({
-        url: path,
-        method,
-        data: body,
-        params,
-      })
-      data.value = response.data
-    } catch (err: any) {
-      error.value = err
-      console.error(`[useAppFetcher] Failed to fetch ${path}`, err)
-    } finally {
-      isLoading.value = false
-    }
-  }
-
-  const { data: asyncData, pending } = useAsyncData<T>(
+  const {
+    data: asyncData,
+    pending,
+    error: asyncError,
+    refresh,
+  } = useAsyncData<T>(
     cacheKey,
     async () => {
       const response = await apiClient.request<T>({
@@ -52,18 +40,27 @@ export function useAppFetcher<T>({
       })
       return response.data
     },
-    { immediate: isReady, server: true, lazy: false }
+    {
+      server: nuxtApp.payload.serverRendered,
+      immediate: true,
+      lazy: false,
+      transform: (res) => res,
+    }
   )
 
   watchEffect(() => {
-    if (asyncData.value) {
-      data.value = asyncData.value
-    }
+    data.value = asyncData.value
     isLoading.value = pending.value
+    if (asyncError.value) error.value = asyncError.value as Error
   })
 
   const refetch = async () => {
-    await fetchData()
+    isLoading.value = true
+    try {
+      await refresh()
+    } finally {
+      isLoading.value = false
+    }
   }
 
   return {
