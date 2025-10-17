@@ -4,7 +4,7 @@
     @click="$router.push(`/product/${product.id}`)"
   >
     <div class="flex justify-center items-center h-48 bg-gray-50 rounded-lg overflow-hidden">
-      <img
+      <NuxtImg
         :src="product.image"
         :alt="product.title"
         class="h-full object-contain transition-transform duration-300 group-hover:scale-105"
