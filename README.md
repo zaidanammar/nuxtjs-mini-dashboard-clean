@@ -1,75 +1,90 @@
-# Nuxt Minimal Starter
+# 🛍️ Orange Store – Nuxt.js Mini Dashboard
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**Orange Store** is a minimal e-commerce dashboard built with **Nuxt 4, TypeScript, TailwindCSS and Pinia**.  
+It showcases product listings, search, category filtering, and product details — optimized for performance, SEO, and tested with **Vitest** (unit).
 
-## Setup
+---
 
-Make sure to install dependencies:
+## 🚀 Tech Stack
+
+- ⚙️ **Nuxt 4** – SSR, routing, and meta management
+- 💪 **TypeScript** – strong typing for maintainable code
+- 🧭 **Pinia** – lightweight and modern state management
+- 🎨 **Tailwind CSS** – utility-first styling
+- 🧱 **@nuxt/ui** – Nuxt’s official UI components
+- 🧪 **Vitest** – unit testing framework
+- 🌐 **FakeStore API** – used as product data source
+
+---
+
+## 📦 Project Setup
 
 ```bash
-# npm
-npm install
+# 1️⃣ Clone the repository
+git clone https://github.com/zaidanammar/nuxtjs-mini-dashboard-clean.git
+cd nuxtjs-mini-dashboard-clean
 
-# pnpm
+# 2️⃣ Install dependencies
 pnpm install
 
-# yarn
-yarn install
+# 3️⃣ Add environment variable
+echo "NUXT_PUBLIC_API_BASE_URL=https://fakestoreapi.com" > .env
 
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
+# 4️⃣ Run the development server
 pnpm dev
 
-# yarn
-yarn dev
+# 5️⃣ Build & preview production
+pnpm build && pnpm start
 
-# bun
-bun run dev
+# 6️⃣ Run tests
+pnpm test
 ```
 
-## Production
+## 🗂 Folder Structure
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+```
+app/
+┣ components/
+┃ ┗ shared/
+┣ pages/
+┃ ┣ home/
+┃ ┣ category/[slug].vue
+┃ ┗ product/[id].vue
+┣ services/
+┃ ┗ product-services/
+┣ stores/
+┃ ┗ filters.ts
+┗ __tests__/
+  ┣ unit/
+  ┗ e2e/
 ```
 
-Locally preview production build:
+🧩 The project uses a feature-based structure, organizing files by feature (Home, Category, Product) rather than by type, making the codebase more scalable and easier to maintain.
 
-```bash
-# npm
-npm run preview
+## ✨ Features
 
-# pnpm
-pnpm preview
+- 🔍 Instant search with debounce
+- 🏷️ Category-based product filtering
+- 💾 SSR-ready data fetching
+- 🧭 SEO meta tags with `useHead`
+- ⚡ Lazy-loaded images
+- 💡 Centralized state via Pinia
+- 🧱 Fully responsive design
+- 🧪 Unit & E2E testing included
 
-# yarn
-yarn preview
+## 👨‍💻 Author
 
-# bun
-bun run preview
-```
+**Mu'ammar Zaidan (Jay)**  
+Frontend Software Engineer  
+📍 Indonesia  
+🌐 [LinkedIn](https://www.linkedin.com/in/muammar-zaidan/)  
+📧 zaidanammar23@gmail.com
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## 🏁 Deployment
+
+Deployed on **Vercel**:  
+👉 [https://nuxtjs-mini-dashboard-clean.vercel.app](https://nuxtjs-mini-dashboard-clean.vercel.app)
+
+## 🧾 License
+
+MIT License © 2025 [@zaidanammar](https://github.com/zaidanammar)
