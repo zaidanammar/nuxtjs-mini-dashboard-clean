@@ -1,14 +1,12 @@
 import tailwindcss from '@tailwindcss/vite'
 
-console.log('📦 Nuxt config loaded from:', import.meta.url)
-
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
   ssr: true,
 
-  modules: ['@nuxt/ui', '@nuxt/test-utils', '@nuxt/image', '@nuxt/eslint', '@pinia/nuxt'],
+  modules: ['@nuxt/ui', '@nuxt/test-utils/module', '@nuxt/image', '@nuxt/eslint', '@pinia/nuxt'],
 
   css: ['~/assets/css/main.css'],
 
